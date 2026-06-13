@@ -1,0 +1,119 @@
+\ProvidesPackage{assignment}[2026/06/12 Assignment]
+
+%%%%%%%%%%%%
+% Settings %
+%%%%%%%%%%%%
+
+
+%redefine make title to save space
+
+\makeatletter % Need for anything that contains an @ command 
+\renewcommand{\maketitle} % Redefine maketitle to conserve space
+{ \begingroup \vskip 10pt \begin{center} \Huge {\bf \@title}
+    \vskip 10pt \large \@author \hskip 20pt \@date \end{center}
+  \vskip 10pt \endgroup \setcounter{footnote}{0} }
+\makeatother % End of region containing @ commands
+
+
+% Encoding
+
+\RequirePackage[utf8]{inputenc}
+
+% Font
+
+\RequirePackage{libertine}
+\RequirePackage{libertinust1math}
+\RequirePackage[scaled=0.8]{beramono}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{microtype}
+\RequirePackage[none]{hyphenat} % never hyphenate
+
+\emergencystretch=\maxdimen % never display text out of margin
+
+% Layout
+
+\RequirePackage{geometry}
+\RequirePackage[strict]{changepage} % for side notes
+\RequirePackage[style=empty]{clrdblpg} % skip empty double pages
+\RequirePackage[bottom,flushmargin]{footmisc} % flush footnotes
+
+\geometry{
+    margin=2.5cm,
+    footskip=1cm,
+    % marginparwidth=3cm,
+    % marginparsep=0.5cm,
+    % bindingoffset=0cm,
+    includefoot,
+    % includemp,
+}
+
+
+% Mathematics
+
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{bm}
+\RequirePackage{esint}
+\RequirePackage{nicefrac}
+\RequirePackage{mathtools}
+
+%tcolorbox setting
+\RequirePackage[most]{tcolorbox}
+
+\newtcolorbox{leftlinebox}{
+    breakable,
+    enhanced jigsaw,
+    opacityback=0,
+    sharp corners,
+    colframe=black,
+    leftrule=3pt,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    boxsep=0mm,
+    left=10pt,
+    top=2pt,
+    bottom=2pt
+}
+
+\newtcolorbox{remarkbox}{
+    breakable,
+    sharp corners,
+    colback=black!5, % Very light gray fill tint
+    colframe=orange,
+    leftrule=3pt,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    boxsep=2mm
+}
+
+
+\newtcolorbox[auto counter, number within=chapter]{theorembox_label}[1][]{
+    breakable,
+    enhanced jigsaw,
+    opacityback=0,
+    colframe=black,
+    sharp corners,
+    boxrule=1pt,
+    halign=left,
+    title = {\large\bfseries Theorem \thetcbcounter},
+    #1
+}
+
+\newtcolorbox[auto counter, number within=section]{definitionbox_label}[1][]{
+    breakable,
+    enhanced jigsaw,
+    opacityback=0,
+    colframe=black,
+    leftrule=0mm,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    sharp corners,
+    boxrule=1pt,
+    halign=left,
+    title = {\large\bfseries Definition \thetcbcounter},
+    #1
+}
+\endinput

@@ -7,7 +7,8 @@
 \RequirePackage{amsthm}
 \RequirePackage{thmtools}
 \RequirePackage[framemethod=TikZ]{mdframed}
-\RequirePackage{tcolorbox}
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
 \RequirePackage{xcolor}
 
 % Setup
@@ -88,7 +89,8 @@
 
 %Define Box environment
 \newtcolorbox{leftlinebox}{
-    standard jigsaw,
+    breakable,
+    enhanced jigsaw,
     opacityback=0,
     sharp corners,
     colframe=black,
@@ -103,6 +105,7 @@
 }
 
 \newtcolorbox{remarkbox}{
+    breakable,
     sharp corners,
     colback=black!5, % Very light gray fill tint
     colframe=orange,
@@ -113,13 +116,42 @@
     boxsep=2mm
 }
 
-\newtcolorbox{mathbox}{
-    standard jigsaw,
+\newtcolorbox{theorembox}{
+    breakable,
+    enhanced jigsaw,
     opacityback=0,
     colframe=black,
     sharp corners,
     boxrule=1pt,
     halign=left
+}
+
+\newtcolorbox[auto counter, number within=chapter]{theorembox_label}[1][]{
+    breakable,
+    enhanced jigsaw,
+    opacityback=0,
+    colframe=black,
+    sharp corners,
+    boxrule=1pt,
+    halign=left,
+    title = {\large\bfseries Theorem \thetcbcounter},
+    #1
+}
+
+\newtcolorbox[auto counter, number within=chapter]{definitionbox_label}[1][]{
+    breakable,
+    enhanced jigsaw,
+    opacityback=0,
+    colframe=black,
+    leftrule=0mm,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    sharp corners,
+    boxrule=1pt,
+    halign=left,
+    title = {\large\bfseries Definition \thetcbcounter},
+    #1
 }
 
 \declaretheorem[mdthm={style=thicc, linecolor=red!20, frametitlebackgroundcolor=red!20}, sibling=theorem, name=\lgtheorem]{fmd-theorem}
