@@ -47,7 +47,6 @@
     % includemp,
 }
 
-
 % Mathematics
 
 \RequirePackage{amsmath}
@@ -57,23 +56,20 @@
 \RequirePackage{nicefrac}
 \RequirePackage{mathtools}
 
+%label equation with respect to section or chapter
+\numberwithin{equation}{section}
 %tcolorbox setting
 \RequirePackage[most]{tcolorbox}
 
 \newtcolorbox{leftlinebox}{
     breakable,
     enhanced jigsaw,
-    opacityback=0,
+    frame hidden,
+    interior hidden,
+    boxrule=0pt,
+    borderline west = {2pt}{0pt}{black},
     sharp corners,
-    colframe=black,
-    leftrule=3pt,
-    rightrule=0mm,
-    toprule=0mm,
-    bottomrule=0mm,
-    boxsep=0mm,
-    left=10pt,
-    top=2pt,
-    bottom=2pt
+    opacityback=0
 }
 
 \newtcolorbox{remarkbox}{
@@ -89,7 +85,7 @@
 }
 
 
-\newtcolorbox[auto counter, number within=chapter]{theorembox_label}[1][]{
+\newtcolorbox[auto counter, number within=section]{theorembox_label}[1][]{
     breakable,
     enhanced jigsaw,
     opacityback=0,
@@ -104,16 +100,16 @@
 \newtcolorbox[auto counter, number within=section]{definitionbox_label}[1][]{
     breakable,
     enhanced jigsaw,
-    opacityback=0,
-    colframe=black,
+    frame hidden,
+    sharp corners,
     leftrule=0mm,
     rightrule=0mm,
     toprule=0mm,
     bottomrule=0mm,
-    sharp corners,
-    boxrule=1pt,
     halign=left,
     title = {\large\bfseries Definition \thetcbcounter},
     #1
 }
+%new math operator
+\DeclareMathOperator{\Ima}{Im}
 \endinput
