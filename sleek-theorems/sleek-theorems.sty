@@ -147,6 +147,21 @@
     title = {\large\bfseries\color{Black} Definition \thetcbcounter},
     #1
 }
+% example box
+\newtcolorbox[auto counter, number within=section]{examplebox_label}[1][]{
+    breakable,
+    enhanced jigsaw,
+    sharp corners,
+    colframe=black!5,
+    colback=black!5,
+    leftrule=0mm,
+    rightrule=0mm,
+    toprule=0mm,
+    bottomrule=0mm,
+    halign=left,
+    title = {\large\bfseries\color{Black} Example \thetcbcounter},
+    #1
+}
 
 \declaretheorem[mdthm={style=thicc, linecolor=red!20, frametitlebackgroundcolor=red!20}, sibling=theorem, name=\lgtheorem]{fmd-theorem}
 \declaretheorem[mdthm={style=thicc, linecolor=red!20, frametitlebackgroundcolor=red!20}, sibling=lemma, name=\lglemma]{fmd-lemma}
